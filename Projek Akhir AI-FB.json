@@ -1,0 +1,517 @@
+{
+  "name": "Projek Akhir AI-FB",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -640,
+        -256
+      ],
+      "id": "52d97718-fb36-4a33-974a-3621a1efdc51",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-safeguard-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        608,
+        -272
+      ],
+      "id": "a909fbeb-32bc-4083-8d64-3e8d1c2f6c14",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "VVnGRQQUehWPRWsF",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Anda adalah seorang analis keuangan perusahaan.\n\nBerdasarkan data berikut:\n\nTotal Pemasukan: {{ $json.totalPemasukanFmt }}\nTotal Pengeluaran: {{ $json.totalPengeluaranFmt }}\nSaldo Kas Bersih: {{ $json.netCashflowFmt }}\nTingkat Keuntungan: {{ $json.marginPersen }}%\nKondisi Keuangan: {{ $json.statusKeuangan }}\n\nBuat analisis dengan format berikut:\n\n📋 Ringkasan Kondisi Keuangan\n(Maksimal 2 kalimat)\n\n📊 Analisis Keuangan\n(Maksimal 4 kalimat)\n\n💡 Rekomendasi\n1. ...\n2. ...\n3. ...\n\n- Maksimal 3 poin\n- Setiap poin maksimal 1 kalimat\n\n✅ Kesimpulan\n(Maksimal 2 kalimat)\n\n\nGunakan bahasa Indonesia yang sederhana, profesional, dan mudah dipahami mahasiswa.\nJangan gunakan markdown, tabel, tanda **, atau simbol lainnya.",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        608,
+        -480
+      ],
+      "id": "61c5f963-482d-483d-be50-d8df324d0ed8",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Anda adalah seorang Chief Financial Officer (CFO).\n\nBuat laporan dengan format berikut:\n\n📋 Ringkasan Risiko\n(Maksimal 2 kalimat)\n\n📊 Penyebab Utama\n(Buat 3 poin bernomor 1, 2, 3)\n\n⚠ Dampak Bisnis\n(Buat 2 poin bernomor)\n\n💡 Rekomendasi Perbaikan\n(Buat 3 poin bernomor)\n\n✅ Kesimpulan\n(Maksimal 2 kalimat)\n\nGunakan format penomoran (1. 2. 3.), bukan bullet (•).\nJangan gunakan markdown seperti ** atau ###.\nGunakan bahasa Indonesia yang profesional dan mudah dipahami.",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        544,
+        -48
+      ],
+      "id": "d5afff32-a51e-4497-9345-081ab634054d",
+      "name": "Basic LLM Chain2"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-safeguard-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        544,
+        112
+      ],
+      "id": "95d1b24c-353a-40dd-baf9-d46441951994",
+      "name": "Groq Chat Model2",
+      "credentials": {
+        "groqApi": {
+          "id": "VVnGRQQUehWPRWsF",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -144,
+        -224
+      ],
+      "id": "982e913c-3664-4eba-bc7a-bbf625226477",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1yb7nNaw27NPz3qbDPbC7yCANACS_4BV2B3-UW-qrSRo",
+          "mode": "list",
+          "cachedResultName": "Data Keuangan",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yb7nNaw27NPz3qbDPbC7yCANACS_4BV2B3-UW-qrSRo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Pemasukan",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yb7nNaw27NPz3qbDPbC7yCANACS_4BV2B3-UW-qrSRo/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -400,
+        -368
+      ],
+      "id": "275597f7-e16c-4019-b53d-649fc24e87b9",
+      "name": "Data Pemasukan",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nyvNb9J4io6cmKE9",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1yb7nNaw27NPz3qbDPbC7yCANACS_4BV2B3-UW-qrSRo",
+          "mode": "list",
+          "cachedResultName": "Data Keuangan",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yb7nNaw27NPz3qbDPbC7yCANACS_4BV2B3-UW-qrSRo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1839168765,
+          "mode": "list",
+          "cachedResultName": "Pengeluaran",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yb7nNaw27NPz3qbDPbC7yCANACS_4BV2B3-UW-qrSRo/edit#gid=1839168765"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -400,
+        -112
+      ],
+      "id": "7ece2a6d-bb0c-4b15-ad2d-07890db0df5d",
+      "name": "Data Pengeluaran",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nyvNb9J4io6cmKE9",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "let totalPemasukan = 0;\nlet totalPengeluaran = 0;\n\nfor (const item of $input.all()) {\n\n  // Data dari sheet pemasukan\n  if (item.json[\"Sumber Pemasukan\"]) {\n    totalPemasukan += Number(item.json.Nominal || 0);\n  }\n\n  // Data dari sheet pengeluaran\n  if (item.json[\"Kategori\"]) {\n    totalPengeluaran += Number(item.json.Nominal || 0);\n  }\n\n}\n\nconst netCashflow = totalPemasukan - totalPengeluaran;\n\nconst marginPersen =\n  totalPemasukan > 0\n  ? ((netCashflow / totalPemasukan) * 100).toFixed(2)\n  : 0;\n\nconst isKeuanganSehat = netCashflow > 0;\n\nreturn [{\n  json: {\n\n    totalPemasukan,\n    totalPengeluaran,\n    netCashflow,\n    marginPersen,\n\n    totalPemasukanFmt:\n      \"Rp \" + totalPemasukan.toLocaleString(\"id-ID\"),\n\n    totalPengeluaranFmt:\n      \"Rp \" + totalPengeluaran.toLocaleString(\"id-ID\"),\n\n    netCashflowFmt:\n      \"Rp \" + netCashflow.toLocaleString(\"id-ID\"),\n\n    statusKeuangan:\n      isKeuanganSehat ? \"Kondisi Keuangan Stabil\" : \"Risiko Tinggi\",\n\n    isKeuanganSehat\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        64,
+        -224
+      ],
+      "id": "0fa8108b-717e-4ccb-8471-b534e7b6f885",
+      "name": "Hitung Arus Keuangan"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d5bbe968-1dfb-403f-a8e9-6cf879f530b8",
+              "leftValue": "={{ $json.netCashflow }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        256,
+        -224
+      ],
+      "id": "89446b90-7b24-45b8-b27f-904c3a56e93e",
+      "name": "Cek Kondisi Keuangan"
+    },
+    {
+      "parameters": {
+        "operation": "URL/HTML to PDF",
+        "convertType": "htmlToPDF",
+        "html": "={{ $json.html }}",
+        "advancedOptions": {}
+      },
+      "type": "n8n-nodes-pdfco.PDFco Api",
+      "typeVersion": 1,
+      "position": [
+        1136,
+        -480
+      ],
+      "id": "448a82ff-939d-4118-895b-83921bb62017",
+      "name": "Konversi ke PDF",
+      "credentials": {
+        "pdfcoApi": {
+          "id": "B1l0nmTGkEFe7pxb",
+          "name": "PDF.co account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "URL/HTML to PDF",
+        "convertType": "htmlToPDF",
+        "html": "={{ $json.html }}",
+        "advancedOptions": {}
+      },
+      "type": "n8n-nodes-pdfco.PDFco Api",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        -48
+      ],
+      "id": "3f57c75c-b14a-4d72-8d39-ce1ee5ab419d",
+      "name": "Konversi Laporan Risiko ke PDF",
+      "credentials": {
+        "pdfcoApi": {
+          "id": "B1l0nmTGkEFe7pxb",
+          "name": "PDF.co account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $('Hitung Arus Keuangan').first().json;\n\nlet analisis = ($json.text || $json.output || '')\n\n.replace('📋 Ringkasan Risiko',\n'<div class=\"box\"><h3>📋 Ringkasan Risiko</h3>')\n\n.replace('📊 Penyebab Utama',\n'</div><div class=\"box\"><h3>📊 Penyebab Utama</h3>')\n\n.replace('⚠ Dampak Bisnis',\n'</div><div class=\"box\"><h3>⚠ Dampak Bisnis</h3>')\n\n.replace('💡 Rekomendasi Perbaikan',\n'</div><div class=\"box\"><h3>💡 Rekomendasi Perbaikan</h3>')\n\n.replace('✅ Kesimpulan',\n'</div><div class=\"box\"><h3>✅ Kesimpulan</h3>')\n\n.replace(/\\*\\*/g,'')\n\n.replace(/- /g,'<br>• ')\n\n.replace(/\\n/g,'<br>')\n\n+ '</div>';\n\nreturn [{\n  json: {\n    html: `\n<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"UTF-8\">\n\n<style>\n\nbody{\nfont-family: Arial, sans-serif;\nbackground:#f4f6f9;\npadding:30px;\ncolor:#333;\n}\n\n.container{\nbackground:white;\npadding:30px;\nborder-radius:12px;\n}\n\n.header{\ntext-align:center;\nmargin-bottom:25px;\nborder-bottom:2px solid #d32f2f;\npadding-bottom:15px;\n}\n\n.header h1{\nmargin:0;\ncolor:#d32f2f;\n}\n\n.header p{\nmargin-top:8px;\ncolor:#666;\n}\n\n.status{\npadding:15px;\nbackground:#ffebee;\nborder-left:6px solid #d32f2f;\nborder-radius:8px;\nfont-weight:bold;\nmargin-bottom:25px;\nfont-size:16px;\n}\n\n.section-title{\nbackground:#d32f2f;\ncolor:white;\npadding:12px;\nborder-radius:6px;\nmargin-top:20px;\nmargin-bottom:8px;\nfont-weight:bold;\n}\n\n.summary{\nbackground:#fff5f5;\npadding:15px;\nborder-radius:8px;\nline-height:1.7;\nborder:1px solid #f3caca;\n}\n\ntable{\nwidth:100%;\nborder-collapse:collapse;\nmargin-top:10px;\n}\n\nth{\nbackground:#d32f2f;\ncolor:white;\npadding:10px;\ntext-align:left;\n}\n\ntd{\npadding:10px;\nborder:1px solid #ddd;\n}\n\n.analysis{\nmargin-top:10px;\n}\n\n.box{\nbackground:#fff5f5;\nborder-left:5px solid #d32f2f;\npadding:12px;\nmargin-bottom:8px;\nborder-radius:8px;\nline-height:1.5;\n}\n\n.box h3{\nmargin:0 0 5px 0;\ncolor:#d32f2f;\nborder-bottom:1px solid #f0caca;\npadding-bottom:4px;\n}\n\n.footer{\nmargin-top:30px;\npadding-top:15px;\nborder-top:1px solid #ddd;\nfont-size:12px;\ntext-align:center;\ncolor:#777;\n}\n\n</style>\n\n</head>\n\n<body>\n\n<div class=\"container\">\n\n<div class=\"header\">\n<h1>⚠ Laporan Risiko Keuangan</h1>\n<p>Sistem Analisis Keuangan Berbasis AI</p>\n</div>\n\n<div class=\"status\">\n🔴 Status Keuangan: ${data.statusKeuangan}\n</div>\n\n<div class=\"section-title\">\nRingkasan Kondisi Keuangan\n</div>\n\n<div class=\"summary\">\nTotal pemasukan perusahaan sebesar\n<b>${data.totalPemasukanFmt}</b>\ndengan total pengeluaran sebesar\n<b>${data.totalPengeluaranFmt}</b>.\n\nKondisi ini menghasilkan saldo kas bersih sebesar\n<b>${data.netCashflowFmt}</b>\ndan margin keuntungan\n<b>${data.marginPersen}%</b>.\n\nPerusahaan perlu melakukan evaluasi pengeluaran dan pengendalian biaya untuk memperbaiki kondisi keuangan.\n</div>\n\n<div class=\"section-title\">\nRingkasan Angka Keuangan\n</div>\n\n<table>\n\n<tr>\n<th>Indikator</th>\n<th>Nilai</th>\n</tr>\n\n<tr>\n<td>💰 Total Pemasukan</td>\n<td>${data.totalPemasukanFmt}</td>\n</tr>\n\n<tr>\n<td>💸 Total Pengeluaran</td>\n<td>${data.totalPengeluaranFmt}</td>\n</tr>\n\n<tr>\n<td>🏦 Saldo Kas Bersih</td>\n<td>${data.netCashflowFmt}</td>\n</tr>\n\n<tr>\n<td>📉 Margin Keuntungan</td>\n<td>${data.marginPersen}%</td>\n</tr>\n\n<tr>\n<td>🚨 Status Keuangan</td>\n<td>${data.statusKeuangan}</td>\n</tr>\n\n</table>\n\n<div class=\"section-title\">\nHasil Analisis Risiko AI\n</div>\n\n<div class=\"analysis\">\n${analisis}\n</div>\n\n<div class=\"footer\">\nLaporan dibuat secara otomatis oleh Sistem Analisis Keuangan Berbasis AI.<br>\nTanggal Generate: ${new Date().toLocaleDateString('id-ID')}\n</div>\n\n</div>\n\n</body>\n</html>\n`\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        -48
+      ],
+      "id": "53c35402-93f9-42f9-bd1e-ce40833a14b4",
+      "name": "Buat Template Laporan Risiko Keuangan"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $('Hitung Arus Keuangan').first().json;\n\nlet analisis = ($json.text || $json.output || '')\n\n.replace('📋 Ringkasan Kondisi Keuangan',\n'<div class=\"box\"><h3>📋 Ringkasan Kondisi Keuangan</h3>')\n\n.replace('📊 Analisis Keuangan',\n'</div><div class=\"box\"><h3>📊 Analisis Keuangan</h3>')\n\n.replace('💡 Rekomendasi',\n'</div><div class=\"box\"><h3>💡 Rekomendasi</h3>')\n\n.replace('✅ Kesimpulan',\n'</div><div class=\"box\"><h3>✅ Kesimpulan</h3>')\n\n.replace(/- /g,'<br>• ')\n\n.replace(/\\n/g,'<br>')\n\n+ '</div>';\n\nreturn [{\njson: {\nhtml: `\n<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"UTF-8\">\n\n<style>\n\nbody{\nfont-family: Arial, sans-serif;\nbackground:#f4f6f9;\npadding:30px;\ncolor:#333;\n}\n\n.container{\nbackground:white;\npadding:30px;\nborder-radius:12px;\nbox-shadow:0 2px 10px rgba(0,0,0,0.08);\n}\n\n.header{\ntext-align:center;\nmargin-bottom:25px;\nborder-bottom:2px solid #1f4e79;\npadding-bottom:15px;\n}\n\n.header h1{\nmargin:0;\ncolor:#1f4e79;\nfont-size:28px;\n}\n\n.header p{\nmargin-top:8px;\ncolor:#666;\nfont-size:14px;\n}\n\n.status{\npadding:18px;\nbackground:#e8f5e9;\nborder-left:6px solid #4CAF50;\nborder-radius:8px;\nfont-weight:bold;\nmargin-bottom:25px;\nfont-size:17px;\nbox-shadow:0 2px 6px rgba(0,0,0,0.05);\n}\n\n.section-title{\nbackground:#1f4e79;\ncolor:white;\npadding:12px;\nborder-radius:6px;\nmargin-top:25px;\nfont-weight:bold;\nfont-size:16px;\n}\n\n.summary{\nbackground:#f8f9fa;\npadding:18px;\nborder-radius:8px;\nmargin-top:10px;\nline-height:1.8;\nborder:1px solid #e0e0e0;\n}\n\n.analysis{\n  margin-top:8px;\n}\n\n.box{\n  background:#fafafa;\n  border-left:5px solid #1f4e79;\n  padding:12px;\n  margin-bottom:8px;\n  border-radius:8px;\n  line-height:1.5;\n}\n\n.box h3{\n  margin:0 0 5px 0;\n  color:#1f4e79;\n  border-bottom:1px solid #d9d9d9;\n  padding-bottom:4px;\n}\n\n.footer{\nmargin-top:35px;\npadding-top:15px;\nborder-top:1px solid #ddd;\nfont-size:12px;\ntext-align:center;\ncolor:#777;\n}\n\ntable{\n  width:100%;\n  border-collapse:collapse;\n  margin-top:10px;\n}\n\nth{\n  background:#1f4e79;\n  color:white;\n  padding:10px;\n  text-align:left;\n  font-size:13px;\n}\n\ntd{\n  padding:10px;\n  border:1px solid #ddd;\n  font-size:13px;\n}\n\nth:last-child,\ntd:last-child{\n  text-align:right;\n  width:35%;\n}\n\n.value{\ntext-align:right;\nfont-weight:bold;\n}\n\n</style>\n\n</head>\n\n<body>\n\n<div class=\"container\">\n\n<div class=\"header\">\n<h1>📊 Laporan Keuangan Perusahaan</h1>\n<p>Sistem Analisis Keuangan Berbasis AI</p>\n</div>\n\n<div class=\"status\">\n🟢 Status Keuangan Saat Ini : ${data.statusKeuangan}\n</div>\n\n<div class=\"section-title\">\n📌 Ringkasan Keuangan\n</div>\n\n<div class=\"summary\">\n\nPerusahaan memperoleh total pemasukan sebesar\n<b>${data.totalPemasukanFmt}</b>\ndan total pengeluaran sebesar\n<b>${data.totalPengeluaranFmt}</b>.\n\nSaldo kas bersih yang berhasil diperoleh adalah\n<b>${data.netCashflowFmt}</b>\ndengan tingkat keuntungan sebesar\n<b>${data.marginPersen}%</b>.\n\nBerdasarkan hasil perhitungan, kondisi keuangan perusahaan saat ini\ndikategorikan <b>${data.statusKeuangan}</b>.\n\n</div>\n\n<div class=\"section-title\">\n📈 Ringkasan Angka Keuangan\n</div>\n\n<table>\n\n<tr>\n<th>Indikator</th>\n<th style=\"text-align:right;\">Nilai</th>\n</tr>\n\n<tr>\n<td>💰 Total Pemasukan</td>\n<td class=\"value\">${data.totalPemasukanFmt}</td>\n</tr>\n\n<tr>\n<td>💸 Total Pengeluaran</td>\n<td class=\"value\">${data.totalPengeluaranFmt}</td>\n</tr>\n\n<tr>\n<td>🏦 Saldo Kas Bersih</td>\n<td class=\"value\">${data.netCashflowFmt}</td>\n</tr>\n\n<tr>\n<td>📈 Persentase Keuntungan</td>\n<td class=\"value\">${data.marginPersen}%</td>\n</tr>\n\n<tr>\n<td>📅 Periode Laporan</td>\n<td class=\"value\">${new Date().toLocaleDateString('id-ID',{month:'long',year:'numeric'})}</td>\n</tr>\n\n</table>\n\n<div class=\"section-title\">\n📝 Analisis dan Rekomendasi AI\n</div>\n\n<div class=\"analysis\">\n${analisis}\n</div>\n\n<div class=\"footer\">\nLaporan dibuat secara otomatis oleh Sistem Analisis Keuangan Berbasis AI.<br>\nTanggal Generate :\n${new Date().toLocaleDateString('id-ID')}\n</div>\n\n</div>\n\n</body>\n</html>\n`\n}\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        912,
+        -480
+      ],
+      "id": "3ecf69b8-adb2-48db-a4e3-cb4d76665024",
+      "name": "Buat Template Laporan Keuangan Stabil"
+    },
+    {
+      "parameters": {
+        "sendTo": "rahm23197si@student.nurulfikri.ac.id",
+        "subject": "=📊 Laporan Keuangan Bulanan - Kondisi Keuangan Stabil",
+        "message": "=<h2 style=\"color:#2e7d32; margin-bottom:5px;\">\nLaporan Keuangan Bulanan\n</h2>\n<hr style=\"border:1px solid #2e7d32; width:60px; margin-left:0;\">\n\n<p>Yth. Tim Manajemen,</p>\n\n<p>\nYth. Tim Manajemen,\n\nBerikut disampaikan laporan keuangan untuk periode berjalan yang telah dihasilkan dan dianalisis secara otomatis oleh sistem. Laporan ini memuat ringkasan kondisi keuangan perusahaan sebagai bahan evaluasi dan pengambilan keputusan:\n</p>\n<p><b>Periode:</b> {{ new Date().toLocaleString('id-ID', { month: 'long', year: 'numeric' }) }}</p>\n\n<table border=\"1\" cellpadding=\"10\" cellspacing=\"0\" style=\"border-collapse:collapse; width:500px; font-family:Arial;\">\n<tr style=\"background:#f2f2f2;\">\n<th align=\"left\">Indikator</th>\n<th align=\"left\">Nilai</th>\n</tr>\n\n<tr>\n<td>Total Pemasukan</td>\n<td>{{ $('Hitung Arus Keuangan').item.json.totalPemasukanFmt }}</td>\n</tr>\n\n<tr>\n<td>Total Pengeluaran</td>\n<td>{{ $('Hitung Arus Keuangan').item.json.totalPengeluaranFmt }}</td>\n</tr>\n\n<tr>\n<td>Saldo Kas Bersih</td>\n<td>{{ $('Hitung Arus Keuangan').item.json.netCashflowFmt }}</td>\n</tr>\n\n<tr>\n<td>Status Keuangan</td>\n<td style=\"color:green; font-weight:bold;\">\n{{ $('Hitung Arus Keuangan').item.json.statusKeuangan }}\n</td>\n</tr>\n\n</table>\n\n<br>\n\n<p><b>Analisis:</b></p>\n<p>\nBerdasarkan hasil perhitungan, kondisi keuangan perusahaan berada dalam keadaan stabil dengan total pemasukan yang lebih besar dibandingkan pengeluaran. Hal ini menunjukkan pengelolaan keuangan yang baik dan efisien pada periode ini.\n</p>\n\n<hr>\n\n<p><b>Lampiran Laporan</b></p>\n\n<p>\nSilakan klik tombol berikut untuk mengunduh laporan keuangan lengkap dalam format PDF:\n</p>\n\n<p>\n<a href=\"{{ $('Konversi ke PDF').item.json.url }}\"\nstyle=\"\nbackground:#1f4e79;\ncolor:#ffffff;\npadding:12px 20px;\nborder-radius:6px;\ntext-decoration:none;\nfont-weight:bold;\ndisplay:inline-block;\">\n📥 Download Laporan PDF\n</a>\n</p>\n\n<p>Terima kasih atas perhatian dan kerja samanya.</p>\n\n<p><b>Hormat kami,</b></p>\n<b>Sistem Monitoring Keuangan Otomatis Berbasis AI</b></p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1328,
+        -480
+      ],
+      "id": "a3bb0074-87fb-47d2-b0d3-085fbe0b259c",
+      "name": "Kirim Email Laporan Stabil",
+      "webhookId": "03bb1e44-984c-4868-861c-cbf495c9556c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "cF1CzkFUfgnRvdco",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "rahm23197si@student.nurulfikri.ac.id",
+        "subject": "=🚨 Laporan Keuangan Bulanan - Peringatan Risiko Tinggi",
+        "message": "=<h2 style=\"color:#b00020; margin-bottom:5px;\">\nPeringatan Risiko Keuangan\n</h2>\n<hr style=\"border:1px solid #b00020; width:60px; margin-left:0;\">\n\n<p>Yth. Tim Manajemen,</p>\n\n<p>\nBerdasarkan hasil analisis data pada periode berjalan, sistem mengidentifikasi adanya potensi risiko pada kondisi keuangan perusahaan yang perlu mendapatkan perhatian lebih lanjut.\n</p>\n\n<p><b>Periode:</b> {{ new Date().toLocaleString('id-ID', { month: 'long', year: 'numeric' }) }}</p>\n\n<table border=\"1\" cellpadding=\"10\" cellspacing=\"0\" style=\"border-collapse:collapse; width:500px; font-family:Arial;\">\n<tr style=\"background:#f2f2f2;\">\n<th align=\"left\">Indikator</th>\n<th align=\"left\">Nilai</th>\n</tr>\n\n<tr>\n<td>Total Pemasukan</td>\n<td>{{ $('Hitung Arus Keuangan').item.json.totalPemasukanFmt }}</td>\n</tr>\n\n<tr>\n<td>Total Pengeluaran</td>\n<td>{{ $('Hitung Arus Keuangan').item.json.totalPengeluaranFmt }}</td>\n</tr>\n\n<tr>\n<td>Saldo Kas Bersih</td>\n<td>{{ $('Hitung Arus Keuangan').item.json.netCashflowFmt }}</td>\n</tr>\n\n<tr>\n<td>Status Keuangan</td>\n<td style=\"color:red; font-weight:bold;\">\n{{ $('Hitung Arus Keuangan').item.json.statusKeuangan }}\n</td>\n</tr>\n\n</table>\n\n<br>\n\n<p><b>Analisis:</b></p>\n<p>\nBerdasarkan hasil perhitungan, pengeluaran perusahaan lebih besar dibandingkan pemasukan sehingga menghasilkan saldo negatif.\nKondisi ini menunjukkan adanya ketidakseimbangan keuangan yang berpotensi mengganggu stabilitas finansial jika tidak segera ditangani.\n</p>\n\n<hr>\n\n<p><b>Lampiran Laporan</b></p>\n\n<p>\nSilakan klik tombol berikut untuk mengunduh laporan keuangan lengkap dalam format PDF:\n</p>\n\n<p>\n<a href=\"{{ $('Konversi Laporan Risiko ke PDF').item.json.url }}\"\nstyle=\"\nbackground:#b00020;\ncolor:#ffffff;\npadding:12px 20px;\nborder-radius:6px;\ntext-decoration:none;\nfont-weight:bold;\ndisplay:inline-block;\">\n📥 Download Laporan PDF\n</a>\n</p>\n\n<p>\nSilakan lakukan evaluasi lebih lanjut berdasarkan laporan yang tersedia.\n</p>\n\n<p>Terima kasih atas perhatian dan kerja samanya.</p>\n\n<p><b>Hormat kami,</b></p>\n<b>Sistem Monitoring Keuangan Otomatis Berbasis AI</b></p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1328,
+        -48
+      ],
+      "id": "3b07f929-94fb-42f1-9667-099d7be713ed",
+      "name": "Kirim Email Laporan Resiko",
+      "webhookId": "d288e954-4231-4cd1-8152-376da9fb1e41",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "cF1CzkFUfgnRvdco",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Data Pemasukan",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Data Pengeluaran",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Buat Template Laporan Keuangan Stabil",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain2": {
+      "main": [
+        [
+          {
+            "node": "Buat Template Laporan Risiko Keuangan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Hitung Arus Keuangan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data Pemasukan": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data Pengeluaran": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Hitung Arus Keuangan": {
+      "main": [
+        [
+          {
+            "node": "Cek Kondisi Keuangan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cek Kondisi Keuangan": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Basic LLM Chain2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Konversi ke PDF": {
+      "main": [
+        [
+          {
+            "node": "Kirim Email Laporan Stabil",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Konversi Laporan Risiko ke PDF": {
+      "main": [
+        [
+          {
+            "node": "Kirim Email Laporan Resiko",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buat Template Laporan Risiko Keuangan": {
+      "main": [
+        [
+          {
+            "node": "Konversi Laporan Risiko ke PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buat Template Laporan Keuangan Stabil": {
+      "main": [
+        [
+          {
+            "node": "Konversi ke PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "63651b25-b266-4e19-a2ac-e407258dc8af",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e68bdfc35a7be5d8cfb4fed539ecc1adb6fe8d25288f51498b3ed9b9be4fa4a0"
+  },
+  "id": "YO2BR0kICzVfOWXX",
+  "tags": []
+}
